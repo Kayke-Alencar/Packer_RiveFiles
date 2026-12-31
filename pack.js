@@ -1,3 +1,17 @@
+const fs = require("fs"); //modulo fileSystem para trabalhar com arquivos pc ou servidor 
+const path = require("path"); // complementar ao fs é usado para  trabalhar com caminhos e diretorios
+
+// Lê o arquivo de dependencia do rive, o pacote/biblioteca canvas-single e salva seu conteudo javaScript na variavel riveRuntimeCode
+const riveRuntimeCode = fs.readFileSync(path.join(__dirname, "node_modules/@rive-app/canvas-single/rive.js"),"utf8");
+
+
+
+
+
+
+
+
+
 
 // ==================================================
 // 1. FUNÇÃO PRINCIPAL DE CONSTRUÇÃO DO HTML
@@ -13,14 +27,14 @@
 // Os valores depois de "=" são valores padrão,
 // utilizados quando a propriedade não é fornecida.
 
-function buildHtml({
 
-    fileName = "personagem.riv",
-    base64,
+function buildHtml({
+    fileName = "RUN_TIME.riv",
+    base64, //!! IDEIA !! podemos criar uma animação rive padrão para quando a animaçao n for fornecida, codificala e deixarmos aq como padrao
     artboard = "Artboard 1",
     stateMachines = []
-
-}) {
+})
+{
 
 
     // ==================================================
@@ -30,9 +44,7 @@ function buildHtml({
     // Converte o nome em string
     // Remove a extensão .riv do final
     // Usa um título padrão caso o resultado fique vazio
-    const titulo = String(fileName)
-        .replace(/\.riv$/i, "")
-        || "Personagem Rive";
+    const titulo = String(fileName).replace(/\.riv$/i, "") || "Personagem Rive";
 
 
     // ==================================================
@@ -43,9 +55,7 @@ function buildHtml({
     //
     // Se for um array, utiliza o valor recebido.
     // Caso contrário, utiliza um array vazio.
-    const machines = Array.isArray(stateMachines)
-        ? stateMachines
-        : [];
+    const machines = Array.isArray(stateMachines)? stateMachines: [];
 
 
     // ==================================================
@@ -76,7 +86,7 @@ function buildHtml({
          ================================================== -->
 
     <!-- Biblioteca responsável por interpretar e executar o arquivo Rive -->
-    <script src="https://unpkg.com/@rive-app/webgl2@latest"></script>
+    <script>${riveRuntimeCode}</script>
 
 
     <!-- ==================================================
@@ -301,6 +311,10 @@ function buildHtml({
 </html>`;
 
 }
+
+
+
+
 
 
 // ==================================================

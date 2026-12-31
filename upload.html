@@ -93,6 +93,16 @@
     <p id="status"></p>
 
 
+
+
+
+
+
+
+
+
+
+
     <script>
 
         // ==================================================
@@ -132,28 +142,66 @@
         let rivePreview = null;
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         // ==================================================
         // 3. CONVERSÃO DE ARRAYBUFFER PARA BASE64
         // ==================================================
 
         function bufferParaBase64(buffer) {
 
-            // Transforma o ArrayBuffer em um array de bytes
-            const bytes = new Uint8Array(buffer);
+            // divide o ArrayBuffer em octetos agr cada indidice do array é um byte represebtado por um numero de 0 a 255
+            const ArrayBytes = new Uint8Array(buffer);
 
             // String que armazenará os caracteres binários
             let binario = "";
 
             // Percorre todos os bytes do arquivo
-            for (let i = 0; i < bytes.length; i++) {
+            for (let i = 0; i < ArrayBytes.length; i++) {
 
                 // Converte cada byte em um caractere
-                binario += String.fromCharCode(bytes[i]);
+                binario += String.fromCharCode(ArrayBytes[i]);
             }
 
-            // Codifica a string binária em Base64
-            return btoa(binario);
+            //  btoa() Codifica a string binária em Base64, 
+            //  Base64 evita que bytes do arquivo sejam lidos como comandos ou pontuação 
+            // (como aspas ou fim de texto), o que quebraria o código.
+            
+            return btoa(binario); 
         }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
         // ==================================================
@@ -204,6 +252,26 @@
         }
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         // ==================================================
         // 5. CARREGAMENTO DO ARQUIVO RIVE
         // ==================================================
@@ -213,14 +281,15 @@
 
             // Obtém o primeiro arquivo selecionado
             const file = e.target.files[0];
-
             // Interrompe a execução caso nenhum arquivo tenha sido selecionado
             if (!file) return;
+
+
 
             // Guarda o arquivo selecionado
             arquivoAtual = file;
 
-            // Lê o conteúdo do arquivo como ArrayBuffer
+            // Lê o conteúdo do arquivo como ArrayBuffer (ArrayBuffer trasnforma o arquivo em um grande bloco de bytes sem separação)
             const buffer = await file.arrayBuffer();
 
             // Converte o conteúdo binário para Base64
@@ -267,6 +336,22 @@
             });
 
         });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
         // ==================================================
@@ -317,6 +402,28 @@
                     stateMachines: selecionadas
                 })
             });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
             // Verifica se o servidor respondeu com sucesso

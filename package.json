@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@rive-app/canvas-single": "^2.61.0"
+  }
+}

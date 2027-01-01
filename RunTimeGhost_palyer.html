@@ -137,6 +137,9 @@
     </head>
 
 
+    <canvas id="canvas"></canvas>
+
+
 
     <body>
       <div id="card">
@@ -200,7 +203,8 @@
       
       
       </div>
-        <script>
+      
+      <script>
             const card = document.querySelector('#card')
             let differenceX = 0, differenceY = 0, startX = 0, startY = 0;
 
@@ -229,11 +233,7 @@
             function mouseUp(e) {
                 document.removeEventListener('mousemove', mouseMove)
             }
-        </script>
-
-
-
-      <canvas id="canvas"></canvas>
+      </script>
 
       <script>
         // 4. Recuperar o Base64

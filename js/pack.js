@@ -2,7 +2,7 @@
 const path = require("path"); // complementar ao fs é usado para  trabalhar com caminhos e diretorios
 
 // Lê o arquivo de dependencia do rive, o pacote/biblioteca canvas-single e salva seu conteudo javaScript na variavel riveRuntimeCode
-const riveRuntimeCode = fs.readFileSync(path.join(__dirname, "node_modules/@rive-app/canvas-single/rive.js"),"utf8");
+const riveRuntimeCode = fs.readFileSync(path.join(__dirname, "../node_modules/@rive-app/canvas-single/rive.js"),"utf8");
 
 // ==================================================
 // 1. FUNÇÃO PRINCIPAL DE CONSTRUÇÃO DO HTML
@@ -12,7 +12,7 @@ const riveRuntimeCode = fs.readFileSync(path.join(__dirname, "node_modules/@rive
 //
 // fileName: nome original do arquivo
 // base64: conteúdo do arquivo Rive codificado em Base64
-// artboard: Artboard que será utilizado
+// artboard: Artboard que será utilizado/
 // stateMachines: State Machines selecionadas
 //
 // Os valores depois de "=" são valores padrão,
@@ -26,7 +26,6 @@ function buildHtml({
     stateMachines = []
 })
 {
-
 
     // ==================================================
     // 2. PREPARAÇÃO DO TÍTULO
@@ -303,21 +302,12 @@ function buildHtml({
         // ==================================================
 
         // Recebe o Base64 inserido pelo pack.js
-        //
         // JSON.stringify transforma o valor em uma representação
         // válida de string JavaScript.
+
         const riveBase64 = ${JSON.stringify(base64)};
-
-
-        // ==================================================
-        // 6. CONVERSÃO DE BASE64 PARA DADOS BINÁRIOS
-        // ==================================================
-
-        // Decodifica o Base64 e recupera uma string binária
-        const binario = atob(riveBase64);
-
-        // Cria um array de bytes com o mesmo tamanho da string binária
-        const bytes = new Uint8Array(binario.length);
+        const binario = atob(riveBase64);  // CONVERSÃO DE BASE64 PARA DADOS BINÁRIOS
+        const bytes = new Uint8Array(binario.length); // Cria um array de bytes com o mesmo tamanho da string binária
 
 
         // Percorre todos os caracteres da string binária

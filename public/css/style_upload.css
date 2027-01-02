@@ -1,0 +1,36 @@
+ /* Configurações gerais da página */
+ body {
+     font-family: sans-serif;
+     background: #111;
+     color: #eee;
+     padding: 24px;
+     max-width: 720px;
+     margin: auto;
+ }
+
+ /* Espaçamento entre os grupos de elementos */
+ .box {
+     margin-bottom: 16px;
+ }
+
+ /* Área de visualização do personagem Rive */
+ canvas {
+     width: 100%;
+     max-height: 280px;
+     background: #000;
+     border-radius: 12px;
+     display: block;
+ }
+
+ /* Aparência dos botões */
+ button {
+     padding: 10px 16px;
+     font-size: 15px;
+     cursor: pointer;
+ }
+
+ /* Organização dos campos de seleção */
+ label {
+     display: block;
+     margin: 6px 0;
+ }

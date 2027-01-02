@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Empacotador Rive (Local)</title>
+    <link rel="stylesheet" href="css/style_upload.css">
+
+    <!-- Biblioteca Rive Runtime: permite visualizar arquivos .riv no navegador -->
+    <script src="https://unpkg.com/@rive-app/webgl2@latest"></script>
+    
+</head>
+
+<body>
+
+    <h2>Empacotador Rive</h2>
+
+    <!-- Campo para selecionar o arquivo .riv -->
+    <div class="box">
+        <input
+            id="rivInput"
+            type="file"
+            accept=".riv"
+        >
+    </div>
+
+    <!-- Canvas utilizado para visualizar o personagem -->
+    <div class="box">
+        <canvas id="preview"></canvas>
+    </div>
+
+    <!-- Lista de Artboards disponíveis no arquivo -->
+    <div class="box">
+        <strong>Artboard:</strong>
+        <select id="artboardSelect"></select>
+    </div>
+
+    <!-- Lista de State Machines com opções de seleção -->
+    <div class="box">
+        <strong>State Machines:</strong>
+        <div id="machinesList">
+            Nenhum arquivo carregado.
+        </div>
+    </div>
+
+    <!-- Botão para solicitar a geração do HTML -->
+    <button id="baixarBtn" disabled>
+        Gerar e baixar HTML
+    </button>
+
+    <!-- Exibe mensagens de carregamento, sucesso ou erro -->
+    <p id="status"></p>
+
+
+    <script src="../js/get_artboards_and_state_machines.js"></script>
+    <script src="../js/get_rive_file.js" ></script>
+    <script src="../js/send_and_receive.js"></script>
+
+</body>
+</html>

@@ -7,7 +7,7 @@
 const http = require("http");
 
 // Importa a função responsável por construir o HTML final
-const { buildHtml } = require("./pack");
+const { buildHtml } = require("./js/pack.js");
 
 
 // ==================================================
@@ -16,13 +16,6 @@ const { buildHtml } = require("./pack");
 
 // Porta em que o servidor ficará disponível
 const PORT = 3000;
-
-
-
-
-
-
-
 
 
 // ==================================================
@@ -61,14 +54,6 @@ const server = http.createServer((req, res) => {
 
 
 
-
-
-
-
-
-
-
-
     // ==================================================
     // 3.3. ROTA DE EMPACOTAMENTO
     // ==================================================
@@ -91,7 +76,6 @@ const server = http.createServer((req, res) => {
             corpo += parte;
 
         });
-
 
 
         // ==================================================
